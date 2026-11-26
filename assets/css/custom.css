@@ -1,0 +1,322 @@
+:root {
+  --default-font: "Plus Jakarta Sans", sans-serif;
+  --heading-font: "Space Grotesk", sans-serif;
+  --accent-color: #4f46e5;
+  --heading-color: #1e1b4b;
+  --default-color: #1e293b;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #1e1b4b;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero h2 {
+  font-size: 3.4rem;
+  color: #1e1b4b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.section-title h2 {
+  font-size: 2.2rem;
+  color: #1e1b4b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section-title h2::after {
+  background: #4f46e5;
+  width: 60px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #334155;
+}
+
+a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed #4f46e5;
+  transition: all 0.25s ease;
+}
+
+a:hover {
+  color: #312e81;
+  border-bottom: 1px solid #312e81;
+}
+
+.navmenu a,
+.social-links a,
+#scroll-top {
+  border-bottom: none;
+}
+
+button,
+.contact .php-email-form button[type="submit"] {
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  padding: 12px 32px;
+  border: 2px solid #4f46e5;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover,
+.contact .php-email-form button[type="submit"]:hover {
+  background-color: #312e81;
+  border-color: #312e81;
+  box-shadow: 0 6px 18px rgba(49, 46, 129, 0.35);
+  transform: translateY(-2px);
+}
+
+button:active,
+.contact .php-email-form button[type="submit"]:active {
+  background-color: #1e1b4b;
+  border-color: #1e1b4b;
+  box-shadow: 0 2px 6px rgba(30, 27, 75, 0.4);
+  transform: translateY(2px) scale(0.98);
+}
+
+#about {
+  padding: 90px 0;
+  margin-bottom: 24px;
+}
+
+#resume {
+  padding: 90px 0;
+  margin-top: 16px;
+  margin-bottom: 24px;
+  background-color: #ffffff;
+}
+
+#portfolio {
+  padding: 90px 0;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+#about .content,
+#about img {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+#about img {
+  padding: 8px;
+}
+
+#resume .resume-item {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #4f46e5;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+}
+
+#resume .resume-item::before {
+  display: none;
+}
+
+#portfolio .portfolio-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+#portfolio .portfolio-item img {
+  border-radius: 10px;
+}
+
+#contact .info-item,
+#contact .php-email-form {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.header .navmenu a {
+  background-color: #ffffff;
+  color: #1e1b4b;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  padding: 12px 18px;
+}
+
+.header .navmenu a:hover,
+.header .navmenu a.active {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+.skills .progress-bar-wrap {
+  height: 14px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.skills .progress-bar {
+  height: 14px;
+  background: linear-gradient(90deg, #4f46e5 0%, #0d9488 100%);
+  border-radius: 999px;
+}
+
+#services ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#services > .container ul > li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+#services > .container ul > li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #4f46e5;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#services ul ul {
+  list-style: none;
+  background-color: #eef2ff;
+  border-left: 3px solid #0d9488;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+#services ul ul li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 0.94rem;
+  color: #0f766e;
+}
+
+#services ul ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #0d9488;
+  font-weight: 700;
+}
+
+#services ol {
+  list-style: none;
+  counter-reset: workflow-step;
+  padding-left: 0;
+}
+
+#services ol > li {
+  counter-increment: workflow-step;
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+#services ol > li::before {
+  content: counter(workflow-step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 24px;
+  height: 24px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#services table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+#services table thead th {
+  background-color: #1e1b4b !important;
+  color: #ffffff !important;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 16px 20px;
+  border-bottom: 3px solid #4f46e5;
+}
+
+#services table tbody td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 14px 20px;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+#services table tbody tr:nth-child(odd) td {
+  background-color: #ffffff !important;
+}
+
+#services table tbody tr:nth-child(even) td {
+  background-color: #eef2ff !important;
+}
+
+#services table tbody tr:hover td {
+  background-color: #c7d2fe !important;
+  transition: background-color 0.2s ease;
+}
