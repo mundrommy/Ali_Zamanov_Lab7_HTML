@@ -219,7 +219,7 @@ button:active,
   font-weight: 700;
 }
 
-#services ul ul {
+#services ol ul {
   list-style: none;
   background-color: #eef2ff;
   border-left: 3px solid #0d9488;
@@ -229,7 +229,7 @@ button:active,
   margin-bottom: 8px;
 }
 
-#services ul ul li {
+#services ol ul li {
   position: relative;
   padding-left: 22px;
   margin-bottom: 6px;
@@ -237,7 +237,7 @@ button:active,
   color: #0f766e;
 }
 
-#services ul ul li::before {
+#services ol ul li::before {
   content: "✓";
   position: absolute;
   left: 0;
