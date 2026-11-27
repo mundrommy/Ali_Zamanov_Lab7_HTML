@@ -229,7 +229,7 @@ button:active,
   margin-bottom: 8px;
 }
 
-#services ol ul li {
+#services > .container ol ul li {
   position: relative;
   padding-left: 22px;
   margin-bottom: 6px;
@@ -237,7 +237,7 @@ button:active,
   color: #0f766e;
 }
 
-#services ol ul li::before {
+#services > .container ol ul li::before {
   content: "✓";
   position: absolute;
   left: 0;
