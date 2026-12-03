@@ -567,11 +567,17 @@
 
             <div class="xp-progress-box">
               <div class="xp-progress-labels">
-                <span>Progress to Next Level (Level 4 — Professional)</span>
-                <strong id="xp-progress-text">57% (170 / 300 XP)</strong>
+                <span id="xp-next-label"
+                  >Progress to Next Level (Level 4 — Professional)</span
+                >
+                <strong id="xp-progress-text">13% (170 / 300 XP)</strong>
               </div>
               <div class="xp-bar-track">
-                <div class="xp-bar-fill" style="width: 57%"></div>
+                <div
+                  class="xp-bar-fill"
+                  id="xp-bar-fill"
+                  style="width: 13%"
+                ></div>
               </div>
             </div>
           </div>
@@ -628,99 +634,25 @@
             <div class="kanban-column kanban-planned">
               <div class="kanban-col-header">
                 <span><i class="bi bi-calendar-event"></i> Planned</span>
-                <span class="kanban-count">2 skills</span>
+                <span class="kanban-count" id="count-planned">0 skills</span>
               </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-cpu"></i>
-                  <h5>Deep Learning &amp; PyTorch</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-planned">Planned</span>
-                  <span class="xp-tag">70 XP</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-cloud-check"></i>
-                  <h5>Docker &amp; Cloud Deployment</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-planned">Planned</span>
-                  <span class="xp-tag">50 XP</span>
-                </div>
-              </div>
+              <div class="kanban-cards-list" id="cards-planned"></div>
             </div>
 
             <div class="kanban-column kanban-progress">
               <div class="kanban-col-header">
                 <span><i class="bi bi-arrow-repeat"></i> In Progress</span>
-                <span class="kanban-count">2 skills</span>
+                <span class="kanban-count" id="count-progress">0 skills</span>
               </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-filetype-js"></i>
-                  <h5>JavaScript DOM &amp; Events</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-progress">In Progress</span>
-                  <span class="xp-tag">40 XP</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-diagram-3"></i>
-                  <h5>C++ Data Structures</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-progress">In Progress</span>
-                  <span class="xp-tag">30 XP</span>
-                </div>
-              </div>
+              <div class="kanban-cards-list" id="cards-progress"></div>
             </div>
 
             <div class="kanban-column kanban-completed">
               <div class="kanban-col-header">
                 <span><i class="bi bi-check2-circle"></i> Completed</span>
-                <span class="kanban-count">3 skills</span>
+                <span class="kanban-count" id="count-completed">0 skills</span>
               </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-filetype-py"></i>
-                  <h5>Python &amp; OOP Architecture</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-completed">Completed</span>
-                  <span class="xp-tag">60 XP</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-filetype-html"></i>
-                  <h5>Semantic HTML5 &amp; CSS3</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-completed">Completed</span>
-                  <span class="xp-tag">60 XP</span>
-                </div>
-              </div>
-
-              <div class="skill-card">
-                <div class="skill-card-title">
-                  <i class="bi bi-database"></i>
-                  <h5>MySQL Database Design</h5>
-                </div>
-                <div class="skill-card-footer">
-                  <span class="status-badge badge-completed">Completed</span>
-                  <span class="xp-tag">50 XP</span>
-                </div>
-              </div>
+              <div class="kanban-cards-list" id="cards-completed"></div>
             </div>
           </div>
         </div>

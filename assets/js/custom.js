@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initContactForm();
+  initCompetencyModule();
+});
+
+function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
@@ -223,4 +228,271 @@ document.addEventListener("DOMContentLoaded", () => {
     outputContainer.style.display = "none";
     submitBtn.disabled = true;
   });
-});
+}
+
+function initCompetencyModule() {
+  const STORAGE_KEY = "competencySkillsState";
+  const STATUSES = ["Planned", "In Progress", "Completed"];
+
+  const defaultSkills = [
+    {
+      name: "Deep Learning & PyTorch",
+      status: "Planned",
+      xp: 70,
+      icon: "bi-cpu",
+    },
+    {
+      name: "Docker & Cloud Deployment",
+      status: "Planned",
+      xp: 50,
+      icon: "bi-cloud-check",
+    },
+    {
+      name: "JavaScript DOM & Events",
+      status: "In Progress",
+      xp: 40,
+      icon: "bi-filetype-js",
+    },
+    {
+      name: "C++ Data Structures",
+      status: "In Progress",
+      xp: 30,
+      icon: "bi-diagram-3",
+    },
+    {
+      name: "Python & OOP Architecture",
+      status: "Completed",
+      xp: 60,
+      icon: "bi-filetype-py",
+    },
+    {
+      name: "Semantic HTML5 & CSS3",
+      status: "Completed",
+      xp: 60,
+      icon: "bi-filetype-html",
+    },
+    {
+      name: "MySQL Database Design",
+      status: "Completed",
+      xp: 50,
+      icon: "bi-database",
+    },
+  ];
+
+  const containers = {
+    Planned: document.getElementById("cards-planned"),
+    "In Progress": document.getElementById("cards-progress"),
+    Completed: document.getElementById("cards-completed"),
+  };
+
+  if (!containers.Planned || !containers["In Progress"] || !containers.Completed) {
+    return;
+  }
+
+  let skills = loadSkillsFromStorage();
+
+  function loadSkillsFromStorage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        return defaultSkills.map((skill) => ({ ...skill }));
+      }
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed) || parsed.length !== defaultSkills.length) {
+        return defaultSkills.map((skill) => ({ ...skill }));
+      }
+      return defaultSkills.map((baseSkill, index) => {
+        const savedSkill = parsed[index];
+        const validStatus =
+          savedSkill && STATUSES.includes(savedSkill.status)
+            ? savedSkill.status
+            : baseSkill.status;
+        return {
+          ...baseSkill,
+          status: validStatus,
+        };
+      });
+    } catch (error) {
+      return defaultSkills.map((skill) => ({ ...skill }));
+    }
+  }
+
+  function saveSkillsToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(skills));
+    } catch (error) {
+      console.error("Failed to save competency state:", error);
+    }
+  }
+
+  function getLevelDetails(totalXp) {
+    if (totalXp >= 300) {
+      return {
+        level: 4,
+        rank: "Professional",
+        progressPercent: 100,
+        nextLabel: "Maximum Level Reached (Level 4 — Professional)",
+        progressText: `100% (${totalXp} XP — Max Level)`,
+      };
+    }
+
+    if (totalXp >= 150) {
+      const percent = Math.round(((totalXp - 150) / (300 - 150)) * 100);
+      return {
+        level: 3,
+        rank: "Specialist",
+        progressPercent: percent,
+        nextLabel: "Progress to Next Level (Level 4 — Professional)",
+        progressText: `${percent}% (${totalXp} / 300 XP)`,
+      };
+    }
+
+    if (totalXp >= 50) {
+      const percent = Math.round(((totalXp - 50) / (150 - 50)) * 100);
+      return {
+        level: 2,
+        rank: "Trainee",
+        progressPercent: percent,
+        nextLabel: "Progress to Next Level (Level 3 — Specialist)",
+        progressText: `${percent}% (${totalXp} / 150 XP)`,
+      };
+    }
+
+    const percent = Math.round((totalXp / 50) * 100);
+    return {
+      level: 1,
+      rank: "Beginner",
+      progressPercent: percent,
+      nextLabel: "Progress to Next Level (Level 2 — Trainee)",
+      progressText: `${percent}% (${totalXp} / 50 XP)`,
+    };
+  }
+
+  function getStatusSelectClass(status) {
+    if (status === "Completed") return "status-completed";
+    if (status === "In Progress") return "status-progress";
+    return "status-planned";
+  }
+
+  function renderSkillCards() {
+    containers.Planned.innerHTML = "";
+    containers["In Progress"].innerHTML = "";
+    containers.Completed.innerHTML = "";
+
+    const counts = {
+      Planned: 0,
+      "In Progress": 0,
+      Completed: 0,
+    };
+
+    skills.forEach((skill, index) => {
+      counts[skill.status] += 1;
+
+      const card = document.createElement("div");
+      card.className = "skill-card";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "skill-card-title";
+
+      const iconEl = document.createElement("i");
+      iconEl.className = `bi ${skill.icon}`;
+
+      const nameEl = document.createElement("h5");
+      nameEl.textContent = skill.name;
+
+      titleRow.appendChild(iconEl);
+      titleRow.appendChild(nameEl);
+
+      const footerRow = document.createElement("div");
+      footerRow.className = "skill-card-footer";
+
+      const statusSelect = document.createElement("select");
+      statusSelect.className = `skill-status-select ${getStatusSelectClass(skill.status)}`;
+      statusSelect.setAttribute("aria-label", `Change status for ${skill.name}`);
+
+      STATUSES.forEach((statusOption) => {
+        const option = document.createElement("option");
+        option.value = statusOption;
+        option.textContent = statusOption;
+        if (skill.status === statusOption) {
+          option.selected = true;
+        }
+        statusSelect.appendChild(option);
+      });
+
+      statusSelect.addEventListener("change", (event) => {
+        handleSkillStatusChange(index, event.target.value);
+      });
+
+      const xpTag = document.createElement("span");
+      xpTag.className = "xp-tag";
+      xpTag.textContent = `${skill.xp} XP`;
+
+      footerRow.appendChild(statusSelect);
+      footerRow.appendChild(xpTag);
+
+      card.appendChild(titleRow);
+      card.appendChild(footerRow);
+
+      containers[skill.status].appendChild(card);
+    });
+
+    const countPlannedEl = document.getElementById("count-planned");
+    const countProgressEl = document.getElementById("count-progress");
+    const countCompletedEl = document.getElementById("count-completed");
+
+    if (countPlannedEl) {
+      countPlannedEl.textContent = `${counts.Planned} ${counts.Planned === 1 ? "skill" : "skills"}`;
+    }
+    if (countProgressEl) {
+      countProgressEl.textContent = `${counts["In Progress"]} ${counts["In Progress"] === 1 ? "skill" : "skills"}`;
+    }
+    if (countCompletedEl) {
+      countCompletedEl.textContent = `${counts.Completed} ${counts.Completed === 1 ? "skill" : "skills"}`;
+    }
+  }
+
+  function updateProgressAndStats() {
+    const totalSkills = skills.length;
+    const completedSkills = skills.filter((skill) => skill.status === "Completed");
+    const completedCount = completedSkills.length;
+    const totalXp = completedSkills.reduce((sum, skill) => sum + skill.xp, 0);
+    const completionRate =
+      totalSkills > 0 ? Math.round((completedCount / totalSkills) * 100) : 0;
+
+    const levelDetails = getLevelDetails(totalXp);
+
+    const currentXpEl = document.getElementById("current-xp");
+    const currentLevelEl = document.getElementById("current-level");
+    const currentRankEl = document.getElementById("current-rank");
+    const xpNextLabelEl = document.getElementById("xp-next-label");
+    const xpProgressTextEl = document.getElementById("xp-progress-text");
+    const xpBarFillEl = document.getElementById("xp-bar-fill");
+
+    if (currentXpEl) currentXpEl.textContent = `${totalXp} XP`;
+    if (currentLevelEl) currentLevelEl.textContent = `Level ${levelDetails.level}`;
+    if (currentRankEl) currentRankEl.textContent = levelDetails.rank;
+    if (xpNextLabelEl) xpNextLabelEl.textContent = levelDetails.nextLabel;
+    if (xpProgressTextEl) xpProgressTextEl.textContent = levelDetails.progressText;
+    if (xpBarFillEl) xpBarFillEl.style.width = `${levelDetails.progressPercent}%`;
+
+    const statTotalEl = document.getElementById("stat-total-skills");
+    const statCompletedEl = document.getElementById("stat-completed-skills");
+    const statRateEl = document.getElementById("stat-completion-rate");
+
+    if (statTotalEl) statTotalEl.textContent = String(totalSkills);
+    if (statCompletedEl) statCompletedEl.textContent = String(completedCount);
+    if (statRateEl) statRateEl.textContent = `${completionRate}%`;
+  }
+
+  function handleSkillStatusChange(skillIndex, newStatus) {
+    if (!STATUSES.includes(newStatus)) return;
+    skills[skillIndex].status = newStatus;
+    saveSkillsToStorage();
+    renderSkillCards();
+    updateProgressAndStats();
+  }
+
+  renderSkillCards();
+  updateProgressAndStats();
+}

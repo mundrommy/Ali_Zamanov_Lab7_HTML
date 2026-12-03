@@ -485,17 +485,19 @@ button:active,
   font-weight: 600;
 }
 
+.kanban-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 20px;
+}
+
 .skill-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 14px 16px;
-  margin-bottom: 12px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.skill-card:last-child {
-  margin-bottom: 0;
 }
 
 .skill-card:hover {
@@ -526,28 +528,42 @@ button:active,
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
-.status-badge {
+.skill-status-select {
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.badge-planned {
-  background: #f1f5f9;
-  color: #475569;
+.skill-status-select:focus {
+  outline: none;
+  border-color: #4f46e5;
 }
 
-.badge-progress {
-  background: #e0f2fe;
+.skill-status-select.status-planned {
+  background-color: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.skill-status-select.status-progress {
+  background-color: #e0f2fe;
   color: #0369a1;
+  border-color: #bae6fd;
 }
 
-.badge-completed {
-  background: #dcfce7;
+.skill-status-select.status-completed {
+  background-color: #dcfce7;
   color: #15803d;
+  border-color: #bbf7d0;
 }
 
 .xp-tag {
@@ -559,6 +575,7 @@ button:active,
   border: 1px solid #e2e8f0;
   padding: 3px 10px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 @media (max-width: 991px) {
